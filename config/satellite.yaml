@@ -1,0 +1,29 @@
+kind: satellite
+environment:
+  pt_watt: 0.5677014227737205
+  sigma2_watt: 1.3380943834841513e-12
+  c_th: 0.5
+  gs_gain_db: 0.0
+  codebook: mmse
+  obs_delay_steps: 1
+  geometry_features: true
+traces_dir: traces/los_beams_32
+generation:
+  decision_hz: 10.0
+  duration_s: 480.0
+  split:
+    train: [0, 1, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    val: [2, 6, 20, 21, 22, 23, 24, 25]
+    test: [3, 7, 26, 27, 28, 29, 30, 31]
+ppo:
+  episodes: 5000
+  epochs: 4
+  minibatch: 8192
+  hidden: 32
+  lr: 0.0003
+  validate_every: 5
+  seed: 0
+  device: cpu
+  output: results/satellite_ppo
+llm:
+  output: results/llm/satellite

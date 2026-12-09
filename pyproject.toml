@@ -1,0 +1,41 @@
+[project]
+name = "rsma-ntn"
+version = "0.1.0"
+description = "Satellite RSMA power allocation and single-UAV downlink scheduling"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.6",
+    "safetensors>=0.5",
+    "pydantic>=2.10",
+    "numpy>=2.5.4",
+    "pyyaml>=6.0.3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rsma_ntn", "rsma_ntn.satellite", "rsma_ntn.uav", "rsma_ntn.solver", "rsma_ntn.llm"]
+package-dir = {rsma_ntn = "src"}
+
+[tool.setuptools.package-data]
+rsma_ntn = ["py.typed", "uav/requirements.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = [".", "src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]  # defaults + isort + bugbear, nothing exotic
+
+[tool.pytest.ini_options]
+addopts = "-q --import-mode=importlib"

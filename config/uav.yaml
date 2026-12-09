@@ -1,0 +1,23 @@
+kind: uav
+environment:
+  num_users: 4
+  side_m: 1000.0
+  altitude_m: 100.0
+  max_speed_m_s: 20.0
+  decisions: 64
+  slots_per_decision: 1000
+  tx_dbm: 10.0
+  noise_figure_db: 7.0
+  gap_db: 3.0
+  qos_mbps: 4.0
+ppo:
+  reward_metric: mean_user_mbps
+  updates: 160
+  envs: 16
+  validate_every: 20
+  hidden: [64, 64]
+  seed: 0
+  device: cpu
+  output: results/uav_ppo
+llm:
+  output: results/llm/uav
